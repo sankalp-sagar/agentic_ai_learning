@@ -1,0 +1,1 @@
+Hey, it is just me trying to learn how to build an agentic AI so please excuse me.

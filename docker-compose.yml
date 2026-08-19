@@ -9,6 +9,8 @@ services:
       - "8000:8000"
 
     environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+
       COST_AGENT_URL: http://cost-agent:8001
       ROUTE_AGENT_URL: http://route-agent:8002
       RECOMMENDATION_AGENT_URL: http://recommendation-agent:8003
@@ -17,7 +19,6 @@ services:
       - cost-agent
       - route-agent
       - recommendation-agent
-
 
   cost-agent:
     build:
@@ -30,7 +31,6 @@ services:
     environment:
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
 
-
   route-agent:
     build:
       context: .
@@ -38,6 +38,9 @@ services:
 
     ports:
       - "8002:8002"
+
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
 
 
   recommendation-agent:
@@ -47,3 +50,6 @@ services:
 
     ports:
       - "8003:8003"
+
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
