@@ -1,0 +1,49 @@
+services:
+
+  supervisor:
+    build:
+      context: .
+      dockerfile: supervisor/Dockerfile
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      COST_AGENT_URL: http://cost-agent:8001
+      ROUTE_AGENT_URL: http://route-agent:8002
+      RECOMMENDATION_AGENT_URL: http://recommendation-agent:8003
+
+    depends_on:
+      - cost-agent
+      - route-agent
+      - recommendation-agent
+
+
+  cost-agent:
+    build:
+      context: .
+      dockerfile: cost_agent/Dockerfile
+
+    ports:
+      - "8001:8001"
+
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+
+
+  route-agent:
+    build:
+      context: .
+      dockerfile: route_agent/Dockerfile
+
+    ports:
+      - "8002:8002"
+
+
+  recommendation-agent:
+    build:
+      context: .
+      dockerfile: recommendation_agent/Dockerfile
+
+    ports:
+      - "8003:8003"
